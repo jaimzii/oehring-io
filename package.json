@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "posthog-js": "^1.467.3"
   },
   "devDependencies": {
     "simple-icons": "^16.41.0"
