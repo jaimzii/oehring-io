@@ -104,7 +104,7 @@ const sections = [
                       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d={nodeIcons[h.icon]} /></svg>
                     </span>
                     <p class="tl-headline"><strong>{h.title}</strong></p>
-                    <p class="tl-title">{h.org}</p>
+                    <p class="tl-title">{h.org}{h.pill && <span class="pill">{h.pill}</span>}</p>
                     <ul class="tl-proof">
                       {h.proof.slice(0, 2).map((x) => <li>{x}</li>)}
                     </ul>

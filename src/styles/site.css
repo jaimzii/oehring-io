@@ -123,6 +123,7 @@ main.wide { max-width: 80rem; padding: 1.5rem 1rem; }
 .tl-headline { margin: 0; font-size: 1rem; line-height: 1.45; }
 .tl-headline strong { color: #fff; font-weight: 700; }
 .tl-title { margin: .15rem 0 0; color: #58a6ff; font-size: .9375rem; }
+.pill { display: inline-block; margin-left: .5rem; padding: 0 .55rem; font-size: .75rem; line-height: 1.5; font-weight: 500; color: #3fb950; border: 1px solid #238636; border-radius: 2rem; vertical-align: .05em; }
 .tl-proof { list-style: none; padding: 0; margin: .6rem 0 0; }
 .tl-proof li { position: relative; padding-left: 1.5rem; margin-bottom: .35rem; font-size: .9375rem; color: var(--muted); }
 .tl-proof li::before { content: ""; position: absolute; left: .15rem; top: .45em; width: .55rem; height: .3rem; border-left: 2px solid #3fb950; border-bottom: 2px solid #3fb950; transform: rotate(-45deg); }

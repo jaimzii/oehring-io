@@ -5,6 +5,7 @@ export interface HistoryEntry {
   org: string;     // company name only: white bold
   title: string;   // job title only: blue
   icon: 'flag' | 'briefcase';
+  pill?: string;   // optional green pill beside the org name
   proof: string[]; // green check lines; first 2 show collapsed
   domains: string[];
 }
@@ -12,9 +13,8 @@ export interface HistoryEntry {
 export const history: HistoryEntry[] = [
   {
     start: '2025', end: 'Present',
-    org: 'Vanyshr', title: 'Founder', icon: 'flag',
+    org: 'Vanyshr', title: 'Founder', icon: 'flag', pill: 'KU EIR Startup Cohort - Techstars_ Founder Catalyst Track',
     proof: [
-      'Selected for the EIR Startup Incubator Cohort (KU EIR track)',
       'Broker and dark-web exposure scanning, name + zip to exposed data',
       'AI-agent removals with human approval gates and audit trails',
       'Synthetic-data obfuscation so remaining data cannot be trusted',
