@@ -1,0 +1,48 @@
+---
+import '../styles/site.css';
+import { site, u, preview } from '../data/site';
+interface Props { title: string; description: string; path: string; type?: 'website' | 'article' }
+const { title, description, path, type = 'website' } = Astro.props;
+const canonical = new URL(path === '/' ? '/' : path, site.url).href;
+const full = path === '/' ? `${site.name}` : `${title} | ${site.name}`;
+const nav = [['/now', 'Now'], ['/writing', 'Writing'], ['/about', 'About']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
+    {preview && <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0f12" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href={u('/')}>{site.name}</a>
+      <nav aria-label="Primary">
+        {nav.map(([href, label]) => (
+          <a href={u(href)} aria-current={path === href || path.startsWith(href + '/') ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="wrap">
+      <a href={site.github} rel="me noopener">GitHub</a>
+      <a href={site.linkedin} rel="me noopener">LinkedIn</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </footer>
+  </body>
+</html>

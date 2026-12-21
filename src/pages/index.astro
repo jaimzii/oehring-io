@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, proof, u } from '../data/site';
+---
+<Base title="James Oehring" description="Operator who builds and runs technology operations, and writes about what breaks. Building Vanyshr, consumer data privacy." path="/">
+  <h1>{site.name}</h1>
+  <p class="lede">{site.tagline}</p>
+  <p>
+    Offense got AI. Defense didn't. I'm building Vanyshr to close that gap for families.
+    It finds personal data exposed across data brokers and the dark web, removes it with AI agents,
+    and plants synthetic data so what's left can't be trusted.
+  </p>
+  <p>
+    Before that I was a clinician and EHR super-user, then a solutions architect, then the person who
+    built an IT department from the ground up at a regulated healthcare nonprofit.
+    I've sat in every seat that touches the data.
+  </p>
+
+  <h2>On the record</h2>
+  <ul class="plain">
+    <li>Built the IT function at Cornerstones of Care, a regulated healthcare nonprofit, 2019 to 2022.</li>
+    <li>$245K+ in vendor savings across my roles, $150K+ of it at Cornerstones.</li>
+    <li>Building Vanyshr. Consulting through fullstaKC. Writing when something is worth saying.</li>
+  </ul>
+
+  {proof.length > 0 && (
+    <>
+      <h2>Builds</h2>
+      <ul class="plain">
+        {proof.map((p) => <li><a href={p.url} rel="noopener">{p.name}</a>. {p.line}</li>)}
+      </ul>
+    </>
+  )}
+
+  <div class="links">
+    <a href={u('/now')}>Now</a>
+    <a href={u('/writing')}>Writing</a>
+    <a href={site.github} rel="me noopener">GitHub @jaimzii</a>
+    <a href={site.linkedin} rel="me noopener">LinkedIn</a>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</Base>

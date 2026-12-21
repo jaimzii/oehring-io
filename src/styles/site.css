@@ -1,0 +1,37 @@
+:root {
+  --bg: #0d0f12;
+  --fg: #e8eaed;
+  --muted: #a3a9b3;
+  --line: #242830;
+  --accent: #7dd3a8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 1.0625rem/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1.25rem; }
+header.wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: baseline; padding-top: 1.75rem; }
+nav { display: flex; gap: 1.25rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--fg); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.brand { color: var(--fg); font-weight: 650; text-decoration: none; letter-spacing: .01em; }
+nav a { color: var(--muted); text-decoration: none; padding: .25rem 0; }
+nav a:hover, nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #000; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; margin: 2rem 0 1rem; letter-spacing: -.01em; }
+h2 { font-size: 1.15rem; margin: 2.25rem 0 .5rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+p { margin: 0 0 1.1rem; }
+.lede { font-size: 1.25rem; color: var(--fg); }
+.meta { color: var(--muted); font-size: .95rem; }
+ul.plain { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+ul.plain li { padding: .65rem 0; border-top: 1px solid var(--line); }
+ul.plain li:last-child { border-bottom: 1px solid var(--line); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+footer.wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; padding-bottom: 3rem; }
+.prose h2 { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1.3rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

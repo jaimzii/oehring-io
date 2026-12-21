@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, u } from '../data/site';
+---
+<Base title="About" description="The seats James Oehring has sat in: clinician, EHR super-user, solutions architect, IT builder, founder." path="/about">
+  <h1>About</h1>
+  <p>
+    I started as a clinician and became an EHR super-user, then a solutions architect.
+    I've sat in every seat that touches the data.
+  </p>
+  <p>
+    From 2019 to 2022 I built the IT function at Cornerstones of Care, a regulated healthcare nonprofit,
+    through a managed service provider model with no direct reports. It saved $150K+ in vendor costs,
+    part of $245K+ across my roles.
+  </p>
+  <p>
+    Now I'm building Vanyshr, a consumer data privacy and security product, and consulting through fullstaKC.
+    Security work I can share goes on <a href={site.github} rel="me noopener">GitHub</a> as sanitized extracts,
+    never client or production data.
+  </p>
+  <p>
+    Writing is where I work out what actually breaks. <a href={u('/writing')}>Read it here</a>, or
+    <a href={`mailto:${site.email}`}>email me</a>.
+  </p>
+</Base>
