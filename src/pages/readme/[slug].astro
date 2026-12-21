@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { domains } from '../../data/domains';
+export function getStaticPaths() {
+  return domains.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+---
+<Base title={d.name} description={d.description} path={`/readme/${d.slug}`}>
+  <h1>{d.name}</h1>
+  <p class="lede">{d.description}</p>
+  <ul class="chips">{d.subdomains.map((s) => <li class="chip">{s}</li>)}</ul>
+</Base>

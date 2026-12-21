@@ -1,8 +1,8 @@
 ---
 import '../styles/site.css';
 import { site, u, preview } from '../data/site';
-interface Props { title: string; description: string; path: string; type?: 'website' | 'article' }
-const { title, description, path, type = 'website' } = Astro.props;
+interface Props { title: string; description: string; path: string; type?: 'website' | 'article'; wide?: boolean }
+const { title, description, path, type = 'website', wide = false } = Astro.props;
 const canonical = new URL(path === '/' ? '/' : path, site.url).href;
 const full = path === '/' ? `${site.name}` : `${title} | ${site.name}`;
 const tabs = [
@@ -84,7 +84,7 @@ const icons: Record<string, string> = {
         {drawer.map(([href, label]) => <a href={u(href)}>{label}</a>)}
       </nav>
     </div>
-    <main id="main" class="wrap"><slot /></main>
+    <main id="main" class={wide ? 'wrap wide' : 'wrap'}><slot /></main>
     <footer class="wrap">
       <a href={site.github} rel="me noopener">GitHub</a>
       <a href={site.linkedin} rel="me noopener">LinkedIn</a>

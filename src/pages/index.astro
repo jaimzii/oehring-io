@@ -1,42 +1,129 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, proof, u } from '../data/site';
+import { siGithub, siMedium, siX } from 'simple-icons';
+import { site, channels, u } from '../data/site';
+import { domains } from '../data/domains';
+import { history } from '../data/history';
+const nodeIcons = {
+  flag: 'M4 2v12M4 3h8l-1.5 2.5L12 8H4',
+  briefcase: 'M2.5 5h11v8h-11zM6 5V3h4v2M2.5 8.5h11',
+};
+
+const paths = {
+  github: siGithub.path,
+  medium: siMedium.path,
+  x: siX.path,
+  // LinkedIn is not in simple-icons; this is a drawn "in" mark.
+  linkedin: 'M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7 5.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM5.7 9.6v8.2h2.6V9.6zM10 9.6v8.2h2.6v-4.1c0-1.2.7-2 1.9-2 1.1 0 1.4.8 1.4 1.9v4.2h2.6v-4.7c0-2.2-.7-3.7-3.1-3.7-1.4 0-2.4.6-2.9 1.4V9.6z',
+};
+const live = channels.filter((c) => c.url);
+const sections = [
+  ['about', 'About'],
+  ['domains', 'Domains'],
+  ['history', 'History'],
+  ['readme', 'README'],
+  ['stars', 'Stars'],
+] as const;
 ---
-<Base title="James Oehring" description="Operator who builds and runs technology operations, and writes about what breaks. Building Vanyshr, consumer data privacy." path="/">
-  <h1>{site.name}</h1>
-  <p class="lede">{site.tagline}</p>
-  <p>
-    Offense got AI. Defense didn't. I'm building Vanyshr to close that gap for families.
-    It finds personal data exposed across data brokers and the dark web, removes it with AI agents,
-    and plants synthetic data so what's left can't be trusted.
-  </p>
-  <p>
-    Before that I was a clinician and EHR super-user, then a solutions architect, then the person who
-    built an IT department from the ground up at a regulated healthcare nonprofit.
-    I've sat in every seat that touches the data.
-  </p>
+<Base title="James Oehring" description="Operator who builds and runs technology operations, and writes about what breaks. Building Vanyshr, consumer data privacy." path="/" wide>
+  <div class="ov">
+    <aside class="ov-side">
+      <img class="ov-avatar" src={u('/avatar-lg.jpg')} alt="James Oehring" width="296" height="296" />
+      <div class="ov-id">
+        <h1>{site.name}</h1>
+      </div>
+      {live.length > 0 && (
+        <section class="ov-channels" aria-label="Channels">
+          <ul>
+            {live.map((c) => (
+              <li>
+                <a href={c.url} rel="me noopener" aria-label={c.label} title={c.label}>
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d={paths[c.id]} /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </aside>
 
-  <h2>On the record</h2>
-  <ul class="plain">
-    <li>Built the IT function at Cornerstones of Care, a regulated healthcare nonprofit, 2019 to 2022.</li>
-    <li>$245K+ in vendor savings across my roles, $150K+ of it at Cornerstones.</li>
-    <li>Building Vanyshr. Consulting through fullstaKC. Writing when something is worth saying.</li>
-  </ul>
-
-  {proof.length > 0 && (
-    <>
-      <h2>Builds</h2>
-      <ul class="plain">
-        {proof.map((p) => <li><a href={p.url} rel="noopener">{p.name}</a>. {p.line}</li>)}
-      </ul>
-    </>
-  )}
-
-  <div class="links">
-    <a href={u('/now')}>Now</a>
-    <a href={u('/writing')}>Writing</a>
-    <a href={site.github} rel="me noopener">GitHub @jaimzii</a>
-    <a href={site.linkedin} rel="me noopener">LinkedIn</a>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="ov-main">
+      {sections.map(([id, title]) => (
+        <section class="ov-section" aria-labelledby={`${id}-h`}>
+          <h2 id={id}><a id={`${id}-h`} class="anchor" href={`#${id}`}>{title}</a></h2>
+          {id === 'about' && (
+            <div class="ov-copy">
+              <p>
+                I am a data-driven, first-principles thinker who uses technology to attack complex, multi-dimensional problems,
+                and I have seen the work from every seat that touches the data. I started as a clinician and EHR super-user,
+                implemented myAvatar and the Netsmart suite across 150+ organizations as the vendor, led cloud migration and
+                Agile transformation work at GEHA, then built the first IT organization at Cornerstones of Care, where I owned
+                the budget, the vendors, the security program, and the systems people actually used every day. That range is the
+                point: clinical workflow, enterprise delivery, technology operations, and governance are not separate specialties
+                to me. They are one operating picture, and I build for the people who have to live in it.
+              </p>
+              <p>
+                The same pattern runs through the rest of my work. As a fractional technology leader through ringldr and fullstaKC,
+                I have served 75+ client organizations across healthcare, manufacturing, banking, insurtech, and small business,
+                including leading a manufacturing company's recovery and rebuild after a ransomware attack. Now I am building
+                Vanyshr, a consumer data-privacy product that finds personal data exposed across data brokers and the dark web
+                and removes it with AI agents, with human approval gates and audit trails where judgment matters. Security, AI
+                systems, product, and operations are not side interests next to healthcare IT. They are the domains I operate in,
+                and this site is organized so you can inspect the proof in each one.
+              </p>
+            </div>
+          )}
+          {id === 'domains' && (
+            <>
+              <p class="ov-sub">Six domains I've operated in.</p>
+              <ul class="pins">
+                {domains.map((d) => (
+                  <li class="pin pin-link">
+                    <div class="pin-top">
+                      <a class="mono" href={u(`/readme/${d.slug}`)}>{d.slug}</a>
+                      <span class="badge">Public</span>
+                    </div>
+                    <p>{d.description}</p>
+                    <ul class="chips">{d.subdomains.map((c) => <li class="chip">{c}</li>)}</ul>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {id === 'history' && (
+            <ol class="tl">
+              {history.map((h) => (
+                <li class="tl-item">
+                  <div class="tl-head">
+                    <span class="tl-date">{h.start}</span>
+                    <span class="tl-rule" aria-hidden="true"></span>
+                    <span class="tl-date">{h.end}</span>
+                  </div>
+                  <div class="tl-body">
+                    <span class="tl-node" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d={nodeIcons[h.icon]} /></svg>
+                    </span>
+                    <p class="tl-headline"><strong>{h.title}</strong></p>
+                    <p class="tl-title">{h.org}</p>
+                    <ul class="tl-proof">
+                      {h.proof.slice(0, 2).map((x) => <li>{x}</li>)}
+                    </ul>
+                    {h.proof.length > 2 && (
+                      <details class="tl-more">
+                        <summary>Show {h.proof.length - 2} more</summary>
+                        <ul class="tl-proof">
+                          {h.proof.slice(2).map((x) => <li>{x}</li>)}
+                        </ul>
+                      </details>
+                    )}
+                    <ul class="chips">{h.domains.map((d) => <li class="chip">{d}</li>)}</ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      ))}
+    </div>
   </div>
 </Base>
