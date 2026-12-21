@@ -13,14 +13,9 @@ body {
   font: 1.0625rem/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .wrap { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1.25rem; }
-header.wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: baseline; padding-top: 1.75rem; }
-nav { display: flex; gap: 1.25rem; }
 a { color: var(--accent); text-underline-offset: .2em; }
 a:hover { color: var(--fg); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.brand { color: var(--fg); font-weight: 650; text-decoration: none; letter-spacing: .01em; }
-nav a { color: var(--muted); text-decoration: none; padding: .25rem 0; }
-nav a:hover, nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #000; padding: .5rem 1rem; z-index: 10; }
 .skip:focus { left: 0; }
 h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; margin: 2rem 0 1rem; letter-spacing: -.01em; }
@@ -35,3 +30,32 @@ ul.plain li:last-child { border-bottom: 1px solid var(--line); }
 footer.wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; padding-bottom: 3rem; }
 .prose h2 { text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 1.3rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* GitHub-style header */
+.gh-header { background: #010409; border-bottom: 1px solid #30363d; }
+.gh-top { display: flex; align-items: center; gap: .75rem; padding: 1rem 1rem .5rem; }
+.gh-spacer { flex: 1; }
+.gh-icon-btn { display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; background: transparent; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; }
+.gh-icon-btn:hover { background: #21262d; }
+.gh-icon-btn:focus-visible, .gh-search:focus-visible { outline: 2px solid #1f6feb; outline-offset: 2px; }
+.gh-id { display: flex; align-items: center; gap: .6rem; color: #e6edf3; text-decoration: none; font-weight: 600; }
+.gh-id:hover { color: #e6edf3; text-decoration: underline; }
+.gh-avatar { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; border: 1px solid #30363d; background: #21262d; }
+.gh-search { display: flex; align-items: center; gap: .5rem; min-width: 0; padding: .35rem .75rem; background: transparent; color: #8b949e; border: 1px solid #30363d; border-radius: 6px; font: inherit; font-size: .875rem; cursor: default; }
+.gh-search kbd { font: inherit; padding: 0 .35rem; border: 1px solid #30363d; border-radius: 4px; }
+@media (min-width: 640px) { .gh-search { width: 17rem; } }
+@media (max-width: 639px) { .gh-search-text { display: none; } .gh-search { width: 2rem; height: 2rem; padding: 0; justify-content: center; } }
+.gh-tabs { display: flex; gap: .25rem; padding: 0 .75rem; overflow-x: auto; scrollbar-width: none; }
+.gh-tabs::-webkit-scrollbar { display: none; }
+.gh-tabs a { display: flex; align-items: center; gap: .5rem; flex: none; padding: .75rem .6rem; color: #e6edf3; text-decoration: none; font-size: .875rem; border-bottom: 2px solid transparent; }
+.gh-tabs a svg { color: #8b949e; }
+.gh-tabs a:hover { background: #161b22; border-radius: 6px 6px 0 0; }
+.gh-tabs a[aria-current="page"] { font-weight: 600; border-bottom-color: #f78166; }
+.gh-tabs a:focus-visible { outline: 2px solid #1f6feb; outline-offset: -2px; }
+.gh-drawer { position: fixed; inset: 0 auto 0 0; width: min(20rem, 85vw); height: 100%; max-height: none; margin: 0; padding: 0; background: #0d1117; color: #e6edf3; border: 0; border-right: 1px solid #30363d; }
+.gh-drawer::backdrop { background: rgba(1, 4, 9, .7); }
+.gh-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid #30363d; }
+.gh-drawer nav { display: flex; flex-direction: column; padding: .5rem; }
+.gh-drawer nav a { padding: .6rem .75rem; color: #e6edf3; text-decoration: none; border-radius: 6px; }
+.gh-drawer nav a:hover { background: #161b22; }
+main.wrap { padding-top: 0; }
