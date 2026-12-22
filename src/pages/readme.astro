@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+// Copy lives in src/content/readme.md
+import { Content } from '../content/readme.md';
 ---
 <Base title="README" description="README. James Oehring." path="/readme">
-  <h1>README</h1>
+  <article class="md-box">
+    <p class="md-file mono">README.md</p>
+    <div class="md-body"><Content /></div>
+  </article>
 </Base>

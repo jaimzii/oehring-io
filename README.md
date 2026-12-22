@@ -17,6 +17,7 @@ npm run scan       # checks the build: no sourcemaps, scripts, secrets, em dashe
 |---|---|
 | Home | `src/pages/index.astro` |
 | Now | `src/pages/now.astro` (update the dates when focus changes) |
+| README | `src/content/readme.md` (Markdown) |
 | About | `src/pages/about.astro` |
 | Name, email, links, tagline | `src/data/site.ts` |
 

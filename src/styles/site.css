@@ -131,3 +131,12 @@ main.wide { max-width: 80rem; padding: 1.5rem 1rem; }
 .tl-more summary { cursor: pointer; color: #58a6ff; font-size: .8125rem; margin: .25rem 0 0 1.5rem; }
 .tl-more summary:focus-visible { outline: 2px solid #1f6feb; outline-offset: 2px; border-radius: 2px; }
 .tl-body .chips { margin-top: .75rem; }
+
+/* Rendered Markdown, GitHub README style */
+.md-box { border: 1px solid #30363d; border-radius: 6px; margin-top: 1.5rem; }
+.md-file { margin: 0; padding: .65rem 1rem; border-bottom: 1px solid #30363d; font-size: .8125rem; font-weight: 600; }
+.md-body { padding: 1.25rem; }
+.md-body h1, .md-body h2 { padding-bottom: .35rem; border-bottom: 1px solid #30363d; text-transform: none; letter-spacing: 0; color: var(--fg); }
+.md-body h1 { margin: 0 0 1rem; font-size: 1.8rem; }
+.md-body h2 { margin: 1.75rem 0 .75rem; font-size: 1.3rem; }
+.md-body > :last-child { margin-bottom: 0; }
